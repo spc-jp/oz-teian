@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>調剤薬局向け AIアプリ開発提案｜Smile Plus Consulting × 株式会社OZ</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#00a99d;--teal2:#00c8b8;--teal-d:#007a72;
+  --navy:#0d1f2d;--navy2:#1a3448;--navy3:#243f54;
+  --gold:#e8b84b;--gold2:#f5d276;
+  --white:#ffffff;--gray:#7a9aaa;--border:rgba(0,169,157,0.22);
+  --shadow:0 8px 40px rgba(0,0,0,0.18);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Noto Sans JP',sans-serif;background:var(--navy);color:var(--white);overflow-x:hidden;}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .65s ease,transform .65s ease;}
+.reveal.on{opacity:1;transform:translateY(0);}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:80px 24px 100px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 55% 40%,#0d3a4a 0%,var(--navy) 65%);}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,169,157,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,169,157,.06) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;}
+.hero-glow{position:absolute;top:-15%;left:50%;transform:translateX(-50%);width:700px;height:700px;background:radial-gradient(circle,rgba(0,169,157,.17) 0%,transparent 65%);pointer-events:none;}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(0,169,157,.14);border:1px solid var(--border);padding:6px 20px;border-radius:999px;font-size:11px;font-weight:700;color:var(--teal2);letter-spacing:1.5px;margin-bottom:30px;text-transform:uppercase;animation:fd .8s ease both;}
+.hero-h1{font-family:'Zen Kaku Gothic New',sans-serif;font-size:clamp(34px,5.5vw,66px);font-weight:900;line-height:1.18;letter-spacing:-1px;margin-bottom:22px;animation:fd .9s .05s ease both;}
+.hero-h1 .ac{background:linear-gradient(135deg,var(--teal2),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-p{font-size:clamp(13px,1.8vw,17px);color:rgba(255,255,255,.6);font-weight:300;line-height:1.9;max-width:600px;margin:0 auto 42px;animation:fd 1s .1s ease both;}
+.hero-badges{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:52px;animation:fd 1.05s .15s ease both;}
+.hbadge{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.11);padding:7px 20px;border-radius:999px;font-size:12px;font-weight:500;color:rgba(255,255,255,.78);}
+.parties{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;animation:fd 1.1s .2s ease both;}
+.pcard{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:16px 28px;text-align:center;}
+.prole{font-size:10px;font-weight:700;color:var(--teal2);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px;}
+.pname{font-size:14px;font-weight:700;}
+.psub{font-size:11px;color:var(--gray);}
+.parrow{font-size:22px;color:var(--gold);}
+.scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.3);font-size:10px;letter-spacing:1px;display:flex;flex-direction:column;align-items:center;gap:5px;animation:bounce 2.2s infinite;}
+@keyframes fd{from{opacity:0;transform:translateY(-18px);}to{opacity:1;transform:translateY(0);}}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(9px);}}
+
+/* SECTION */
+.sec{padding:96px 24px;max-width:1080px;margin:0 auto;}
+.slabel{display:inline-flex;align-items:center;gap:8px;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--teal2);margin-bottom:14px;}
+.slabel::before{content:'';width:22px;height:2px;background:var(--teal2);}
+.stitle{font-family:'Zen Kaku Gothic New',sans-serif;font-size:clamp(26px,4vw,44px);font-weight:900;line-height:1.22;margin-bottom:14px;letter-spacing:-.5px;}
+.sdesc{font-size:14px;color:rgba(255,255,255,.58);line-height:1.9;max-width:660px;margin-bottom:56px;}
+
+/* BG BANDS */
+.bg2{background:var(--navy2);}
+.divider{max-width:1080px;margin:0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(0,169,157,.28),transparent);}
+
+/* ISSUES */
+.issues-bg{background:var(--navy2);padding:96px 0;}
+.issues-in{max-width:1080px;margin:0 auto;padding:0 24px;}
+.igrid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:42px;}
+.icard{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:24px 18px;position:relative;overflow:hidden;transition:transform .3s,border-color .3s;}
+.icard:hover{transform:translateY(-4px);border-color:var(--border);}
+.icard::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--teal2));}
+.iico{font-size:30px;margin-bottom:12px;display:block;}
+.ititle{font-size:14px;font-weight:700;margin-bottom:7px;line-height:1.4;}
+.itext{font-size:12px;color:rgba(255,255,255,.52);line-height:1.8;}
+
+/* APPS */
+.apps-bg{padding:96px 0;}
+.apps-in{max-width:1080px;margin:0 auto;padding:0 24px;}
+.ablock{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-bottom:110px;}
+.ablock:nth-child(even){direction:rtl;}
+.ablock:nth-child(even)>*{direction:ltr;}
+.anum{font-family:'Zen Kaku Gothic New',sans-serif;font-size:76px;font-weight:900;line-height:1;background:linear-gradient(135deg,var(--teal),transparent);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:-8px;}
+.acat{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--teal2);margin-bottom:9px;}
+.aname{font-family:'Zen Kaku Gothic New',sans-serif;font-size:clamp(20px,3vw,32px);font-weight:900;line-height:1.25;margin-bottom:14px;letter-spacing:-.4px;}
+.adesc{font-size:13px;color:rgba(255,255,255,.62);line-height:1.9;margin-bottom:24px;}
+.afeats{display:flex;flex-direction:column;gap:9px;margin-bottom:24px;}
+.afeat{display:flex;align-items:flex-start;gap:9px;font-size:12px;color:rgba(255,255,255,.78);line-height:1.65;}
+.afeat::before{content:'✓';color:var(--teal2);font-weight:700;flex-shrink:0;margin-top:2px;}
+.apills{display:flex;gap:8px;flex-wrap:wrap;}
+.apill{background:rgba(0,169,157,.12);border:1px solid var(--border);border-radius:999px;padding:4px 13px;font-size:11px;font-weight:600;color:var(--teal2);}
+
+/* MOCKUP */
+.mockup{background:linear-gradient(145deg,var(--navy2),var(--navy3));border:1px solid rgba(255,255,255,.07);border-radius:22px;padding:26px;box-shadow:var(--shadow);position:relative;overflow:hidden;}
+.mockup::before{content:'';position:absolute;top:-50px;right:-50px;width:180px;height:180px;background:radial-gradient(circle,rgba(0,169,157,.18) 0%,transparent 70%);}
+.mh{display:flex;align-items:center;gap:8px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.06);}
+.md{width:9px;height:9px;border-radius:50%;}
+.mt{font-size:12px;font-weight:700;color:var(--teal2);margin-left:4px;}
+.mc{background:rgba(255,255,255,.05);border-radius:11px;padding:12px 14px;margin-bottom:9px;font-size:11px;color:rgba(255,255,255,.73);line-height:1.72;border-left:3px solid var(--teal);}
+.mc.gold{border-left-color:var(--gold);}
+.mc.red{border-left-color:#ef4444;}
+.mtag{display:inline-block;background:rgba(0,169,157,.2);color:var(--teal2);font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px;margin-bottom:4px;}
+.mtag.g{background:rgba(232,184,75,.15);color:var(--gold2);}
+.mtag.r{background:rgba(239,68,68,.15);color:#fca5a5;}
+.mbtn{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(135deg,var(--teal),var(--teal-d));color:white;padding:7px 14px;border-radius:7px;font-size:10px;font-weight:700;margin-top:7px;}
+
+/* FLOW */
+.flow-bg{background:var(--navy2);padding:96px 0;}
+.flow-in{max-width:1080px;margin:0 auto;padding:0 24px;}
+.fsteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0;margin-top:48px;position:relative;}
+.fsteps::before{content:'';position:absolute;top:34px;left:8%;right:8%;height:2px;background:linear-gradient(90deg,var(--teal),var(--gold));}
+.fstep{text-align:center;padding:0 14px;position:relative;z-index:1;}
+.fnum{width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--teal-d));display:flex;align-items:center;justify-content:center;font-family:'Zen Kaku Gothic New',sans-serif;font-size:22px;font-weight:900;margin:0 auto 14px;box-shadow:0 0 0 5px rgba(0,169,157,.14);}
+.ftitle{font-size:12px;font-weight:700;margin-bottom:5px;}
+.ftext{font-size:11px;color:rgba(255,255,255,.48);line-height:1.7;}
+
+/* PARTNER */
+.partner-bg{padding:96px 0;}
+.partner-in{max-width:1080px;margin:0 auto;padding:0 24px;}
+.rgrid{display:grid;grid-template-columns:1fr auto 1fr;gap:22px;align-items:center;margin-top:48px;}
+.rcard{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:30px 26px;}
+.rcard.hl{background:linear-gradient(145deg,rgba(0,169,157,.12),rgba(0,169,157,.04));border-color:var(--border);}
+.rhead{display:flex;align-items:center;gap:11px;margin-bottom:18px;}
+.rico{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.rico.t{background:linear-gradient(135deg,var(--teal),var(--teal-d));}
+.rico.g{background:linear-gradient(135deg,var(--gold),#c98b1e);}
+.rco{font-size:10px;font-weight:700;color:var(--teal2);letter-spacing:1px;text-transform:uppercase;}
+.rname{font-size:15px;font-weight:700;}
+.rlist{display:flex;flex-direction:column;gap:8px;}
+.ritem{display:flex;align-items:flex-start;gap:7px;font-size:12px;color:rgba(255,255,255,.73);line-height:1.65;}
+.ritem::before{content:'→';color:var(--teal2);font-weight:700;flex-shrink:0;}
+.plus{width:52px;height:52px;border-radius:50%;background:rgba(232,184,75,.14);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--gold);font-weight:900;flex-shrink:0;}
+
+/* PRICE */
+.price-bg{background:var(--navy2);padding:96px 0;}
+.price-in{max-width:1080px;margin:0 auto;padding:0 24px;}
+.pgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:48px;}
+.pcard{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:24px 16px;transition:transform .3s,border-color .3s;}
+.pcard:hover{transform:translateY(-5px);border-color:var(--border);}
+.pcard.ft{background:linear-gradient(145deg,rgba(0,169,157,.14),rgba(0,169,157,.05));border-color:var(--teal);position:relative;}
+.pcard.ft::before{content:'おすすめ';position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--teal),var(--teal-d));color:white;font-size:10px;font-weight:700;padding:3px 14px;border-radius:999px;letter-spacing:1px;}
+.papp{font-size:10px;font-weight:700;color:var(--teal2);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;}
+.pplan{font-size:14px;font-weight:700;margin-bottom:12px;}
+.pamount{font-family:'Zen Kaku Gothic New',sans-serif;font-size:34px;font-weight:900;letter-spacing:-1px;margin-bottom:3px;}
+.pamount span{font-size:13px;font-weight:400;color:var(--gray);}
+.pnote{font-size:11px;color:rgba(255,255,255,.42);margin-bottom:18px;}
+.plist{display:flex;flex-direction:column;gap:7px;}
+.pitem{display:flex;align-items:flex-start;gap:7px;font-size:11px;color:rgba(255,255,255,.68);line-height:1.6;}
+.pitem::before{content:'✓';color:var(--teal2);font-weight:700;flex-shrink:0;}
+
+/* NEXT */
+.next-bg{padding:116px 24px;text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(0,169,157,.14) 0%,transparent 60%),var(--navy);}
+.ntitle{font-family:'Zen Kaku Gothic New',sans-serif;font-size:clamp(28px,4vw,50px);font-weight:900;margin-bottom:18px;letter-spacing:-1px;}
+.ndesc{font-size:14px;color:rgba(255,255,255,.58);line-height:1.9;max-width:560px;margin:0 auto 48px;}
+.nsteps{display:flex;flex-direction:column;gap:14px;max-width:500px;margin:0 auto 56px;text-align:left;}
+.nstep{display:flex;align-items:center;gap:15px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:13px;padding:16px 20px;}
+.nsnum{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--teal-d));display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;flex-shrink:0;}
+.nstext{font-size:13px;color:rgba(255,255,255,.82);line-height:1.6;}
+.ctabtn{display:inline-flex;align-items:center;gap:9px;background:linear-gradient(135deg,var(--teal),var(--teal-d));color:white;padding:15px 38px;border-radius:13px;font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 8px 28px rgba(0,169,157,.38);transition:transform .2s,box-shadow .2s;}
+.ctabtn:hover{transform:translateY(-3px);box-shadow:0 12px 36px rgba(0,169,157,.48);}
+
+/* FOOTER */
+footer{background:var(--navy2);padding:30px 24px;text-align:center;border-top:1px solid rgba(255,255,255,.05);}
+footer p{font-size:11px;color:rgba(255,255,255,.28);}
+footer strong{color:var(--teal2);}
+
+@media(max-width:1024px){
+  .igrid,.pgrid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));}
+}
+
+@media(max-width:760px){
+  .ablock,.rgrid{grid-template-columns:1fr;}
+  .ablock:nth-child(even){direction:ltr;}
+  .fsteps::before{display:none;}
+  .plus{margin:0 auto;}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-tag">💊 調剤薬局 × AI × DX 提案書</div>
+  <h1 class="hero-h1">薬局の未来を、<br><span class="ac">アプリで動かす。</span></h1>
+  <p class="hero-p">調剤報酬改定・人材不足・服薬フォローアップ義務化——<br>課題が重なる今こそ、AIとデジタルで薬局を変革する時です。<br>Smile Plus Consulting × 株式会社OZが提案する4つのソリューション。</p>
+  <div class="hero-badges">
+    <div class="hbadge">📅 2026年6月 調剤報酬改定対応</div>
+    <div class="hbadge">📱 LINE連携でかんたん運用</div>
+    <div class="hbadge">🤖 Claude AI搭載</div>
+    <div class="hbadge">💰 月額サブスク型</div>
+  </div>
+  <div class="parties">
+    <div class="pcard"><div class="prole">提案者</div><div class="pname">Smile Plus Consulting</div><div class="psub">松本 由也</div></div>
+    <div class="parrow">×</div>
+    <div class="pcard"><div class="prole">業界パートナー</div><div class="pname">株式会社 OZ</div><div class="psub">山田 猛 CEO</div></div>
+  </div>
+  <div class="scroll-hint"><span>SCROLL</span><span>▼</span></div>
+</div>
+
+<!-- ISSUES -->
+<div class="issues-bg">
+  <div class="issues-in">
+    <div class="reveal">
+      <div class="slabel">BACKGROUND</div>
+      <h2 class="stitle">調剤薬局が直面する5つの課題</h2>
+      <p class="sdesc">山田社長との対話から見えてきた、業界のリアルな課題です。これをデジタルで解決することが、今後の薬局経営の鍵になります。</p>
+    </div>
+    <div class="igrid">
+      <div class="icard reveal"><span class="iico">👥</span><div class="ititle">医療事務員の採用難</div><div class="itext">全国的に深刻な人手不足。受付・レセコン入力スタッフが集まらず、薬剤師が事務作業を兼任せざるを得ない状況が続く。</div></div>
+      <div class="icard reveal"><span class="iico">📉</span><div class="ititle">調剤報酬の引き下げ</div><div class="itext">2026年6月の改定で収入は減少。一方で人件費は上昇し、収益の圧迫が続く。業務の効率化が急務。</div></div>
+      <div class="icard reveal"><span class="iico">💊</span><div class="ititle">服薬フォローアップ義務化</div><div class="itext">お薬交付後の服薬確認が制度化。対応すると報酬加算あり。しかし手動での患者連絡は現実的に困難。</div></div>
+      <div class="icard reveal"><span class="iico">🏥</span><div class="ititle">薬局の乱立と差別化</div><div class="itext">全国63,000件が乱立。「お薬を渡すだけ」の薬局は淘汰が進み、地域に選ばれる薬局だけが生き残る。</div></div>
+      <div class="icard reveal"><span class="iico">📱</span><div class="ititle">SNS・デジタル発信の遅れ</div><div class="itext">ブランディングやオンライン集客に取り組めていない薬局が大多数。発信できる仕組みそのものがない。</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- APPS -->
+<div class="apps-bg">
+  <div class="apps-in">
+    <div class="reveal" style="margin-bottom:64px;">
+      <div class="slabel">SOLUTIONS</div>
+      <h2 class="stitle">4つのアプリで、薬局を変える。</h2>
+      <p class="sdesc">現場の課題をひとつひとつアプリで解決します。いずれも薬局スタッフがスマホだけで使える設計です。</p>
+    </div>
+
+    <!-- 00 -->
+    <div class="ablock reveal">
+      <div>
+        <div class="anum">00</div>
+        <div class="acat">フォローアップ</div>
+        <h3 class="aname">服薬フォローアップくん</h3>
+        <p class="adesc">お薬を渡した後、LINEで患者に自動フォロー。6月の調剤報酬改定で加算対象となる「服薬フォローアップ」を、ほぼ手間なく実現します。</p>
+        <div class="afeats">
+          <div class="afeat">患者登録するとフォロー日が自動計算・LINE送信スケジュールをセット</div>
+          <div class="afeat">患者がボタン1タップで「問題なし／副作用／飲み忘れ」を回答</div>
+          <div class="afeat">要確認の患者だけを色分けで表示し、効率的に個別対応</div>
+          <div class="afeat">Claude AI（Pro版）が回答パターンを分析してアラート生成</div>
+        </div>
+        <div class="apills">
+          <div class="apill">月額 2,980円〜</div>
+          <div class="apill">📱 LINE連携</div>
+          <div class="apill">🤖 AI分析 Pro版あり</div>
+        </div>
+      </div>
+      <div class="mockup">
+        <div class="mh"><div class="md" style="background:#ef4444;"></div><div class="md" style="background:#f59e0b;"></div><div class="md" style="background:#10b981;"></div><div class="mt">服薬フォローアップくん</div></div>
+        <div class="mc red"><div class="mtag r">⚠️ 要確認</div><div style="font-weight:700;margin-top:4px;">佐藤 一郎（68歳）</div><div style="color:rgba(255,255,255,.48);font-size:10px;">アムロジピン錠 5mg</div><div style="margin-top:5px;">「少し気になることがある」と回答</div></div>
+        <div class="mc gold"><div class="mtag g">📅 本日フォロー</div><div style="font-weight:700;margin-top:4px;">小林 正雄（72歳）</div><div style="color:rgba(255,255,255,.48);font-size:10px;">バルサルタン錠 80mg</div><div class="mbtn">📱 LINE送信</div></div>
+        <div class="mc"><div class="mtag">✅ 問題なし</div><div style="font-weight:700;margin-top:4px;">山本 花子（61歳）</div><div style="color:rgba(255,255,255,.48);font-size:10px;">ロキソプロフェン錠 → 返答済</div></div>
+      </div>
+    </div>
+
+    <!-- 01 -->
+    <div class="ablock reveal">
+      <div>
+        <div class="anum">01</div>
+        <div class="acat">患者向けアプリ</div>
+        <h3 class="aname">かかりつけ薬局みっけ</h3>
+        <p class="adesc">患者が自分のお薬情報を一箇所で管理できるシンプルな記録アプリ。国の「一元管理」推進方針に応え、薬局の差別化・集患ツールにもなります。</p>
+        <div class="afeats">
+          <div class="afeat">かかりつけ薬局・担当薬剤師名をスマホで登録・保存</div>
+          <div class="afeat">処方薬を目的・服用方法・処方病院ごとに記録できる</div>
+          <div class="afeat">副作用・気になったことを日付付きでメモ</div>
+          <div class="afeat">整形外科・耳鼻科・内科バラバラ問題を解決する一元管理</div>
+        </div>
+        <div class="apills">
+          <div class="apill">無料配布 or 月額 980円</div>
+          <div class="apill">📱 スマホ完結</div>
+          <div class="apill">薬局からの紹介ツールに</div>
+        </div>
+      </div>
+      <div class="mockup">
+        <div class="mh"><div class="md" style="background:#ef4444;"></div><div class="md" style="background:#f59e0b;"></div><div class="md" style="background:#10b981;"></div><div class="mt">かかりつけ薬局みっけ</div></div>
+        <div class="mc gold"><div class="mtag g">🏥 マイ薬局</div><div style="font-weight:700;margin-top:4px;">さくら調剤薬局</div><div style="font-size:10px;color:rgba(255,255,255,.48);">担当：田中 里奈 薬剤師</div><div style="font-size:10px;color:rgba(255,255,255,.48);">東京都新宿区新宿3-5-6</div></div>
+        <div class="mc"><div class="mtag">💊 お薬登録 3件</div><div style="margin-top:7px;display:flex;flex-direction:column;gap:3px;"><div style="font-size:10px;">• アムロジピン錠 5mg（高血圧）</div><div style="font-size:10px;">• ランソプラゾール 15mg（胃炎）</div><div style="font-size:10px;">• ロキソプロフェン 60mg（腰痛）</div></div></div>
+        <div class="mc gold"><div class="mtag g">📝 服薬メモ</div><div style="font-size:10px;margin-top:4px;">3/15 — 胃が少しむかつく感じ。明日薬局に相談してみる。</div></div>
+      </div>
+    </div>
+
+    <!-- 02 -->
+    <div class="ablock reveal">
+      <div>
+        <div class="anum">02</div>
+        <div class="acat">SNS・ブランディング</div>
+        <h3 class="aname">薬局SNS投稿<br>テンプレートくん</h3>
+        <p class="adesc">チェーン薬局が本部で統一した投稿文を作り、各店舗がアレンジして投稿できる仕組み。山田社長が「ブランディングに合った投稿ができる仕組みが欲しい」と語ったニーズに直接応えます。</p>
+        <div class="afeats">
+          <div class="afeat">季節の健康情報・お薬豆知識など5カテゴリ×3テンプレート</div>
+          <div class="afeat">薬局名・担当コメントを入力するとInstagram風プレビューが即完成</div>
+          <div class="afeat">「テキストをコピー」ボタンでそのままSNSに貼り付け投稿</div>
+          <div class="afeat">本部が統一テンプレを管理、各店舗はアレンジするだけ</div>
+        </div>
+        <div class="apills">
+          <div class="apill">月額 1,980円〜</div>
+          <div class="apill">📸 Instagram / FB / X対応</div>
+          <div class="apill">チェーン薬局向け</div>
+        </div>
+      </div>
+      <div class="mockup">
+        <div class="mh"><div class="md" style="background:#ef4444;"></div><div class="md" style="background:#f59e0b;"></div><div class="md" style="background:#10b981;"></div><div class="mt">SNS投稿テンプレートくん</div></div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:11px;">
+          <div style="background:var(--teal);color:white;font-size:9px;font-weight:700;padding:3px 9px;border-radius:999px;">🌸 季節の健康情報</div>
+          <div style="background:rgba(255,255,255,.07);font-size:9px;color:rgba(255,255,255,.45);padding:3px 9px;border-radius:999px;">💊 お薬豆知識</div>
+          <div style="background:rgba(255,255,255,.07);font-size:9px;color:rgba(255,255,255,.45);padding:3px 9px;border-radius:999px;">👤 スタッフ紹介</div>
+        </div>
+        <div style="background:rgba(255,255,255,.92);color:#1a2e3b;border-radius:11px;padding:13px;border-left:3px solid #00b900;margin-bottom:9px;">
+          <div style="font-weight:900;font-size:12px;margin-bottom:5px;">🌸 花粉症シーズン到来</div>
+          <div style="font-size:10px;line-height:1.8;color:#333;">花粉症のお薬は症状が出る前から飲み始めると効果的です💊 気になる方はお気軽にご相談ください。<br><span style="color:#00a99d;font-size:9px;">#調剤薬局 #花粉症対策 #かかりつけ薬局</span></div>
+          <div style="margin-top:7px;font-size:9px;color:#666;">— さくら調剤薬局　田中薬剤師より</div>
+        </div>
+        <div class="mbtn" style="width:100%;justify-content:center;">📋 テキストをコピー</div>
+      </div>
+    </div>
+
+    <!-- 03 -->
+    <div class="ablock reveal">
+      <div>
+        <div class="anum">03</div>
+        <div class="acat">未病・予防支援</div>
+        <h3 class="aname">未病チェックくん</h3>
+        <p class="adesc">生活習慣や体調を入力すると、AIが「気をつけるポイント」を提案。「病気になってから来る場所」から「健康を維持しに来る場所」への薬局変革を支援します。山田社長が「誰もまだできていない」と語った未開拓領域です。</p>
+        <div class="afeats">
+          <div class="afeat">5ステップのウィザード形式でスマホから簡単入力</div>
+          <div class="afeat">睡眠・運動・食事・喫煙・飲酒・体調をボタン選択でチェック</div>
+          <div class="afeat">Claude AIが3つの「気をつけるポイント」を絵文字付きで提案</div>
+          <div class="afeat">「この結果を薬局に相談する」ボタンで来局を自然に促進</div>
+        </div>
+        <div class="apills">
+          <div class="apill">月額 4,980円〜</div>
+          <div class="apill">🤖 Claude API連携</div>
+          <div class="apill">患者向け無料配布もOK</div>
+        </div>
+      </div>
+      <div class="mockup">
+        <div class="mh"><div class="md" style="background:#ef4444;"></div><div class="md" style="background:#f59e0b;"></div><div class="md" style="background:#10b981;"></div><div class="mt">未病チェックくん</div></div>
+        <div style="background:rgba(255,255,255,.04);border-radius:10px;padding:12px;margin-bottom:9px;">
+          <div style="font-size:9px;color:var(--teal2);font-weight:700;margin-bottom:7px;">STEP 3 / 5 — 最近の体調</div>
+          <div style="display:flex;flex-wrap:wrap;gap:5px;">
+            <div style="background:var(--teal);color:white;font-size:9px;padding:3px 9px;border-radius:999px;font-weight:700;">✓ 疲れやすい</div>
+            <div style="background:var(--teal);color:white;font-size:9px;padding:3px 9px;border-radius:999px;font-weight:700;">✓ 肩こり</div>
+            <div style="background:rgba(255,255,255,.07);color:rgba(255,255,255,.45);font-size:9px;padding:3px 9px;border-radius:999px;">頭痛</div>
+            <div style="background:rgba(255,255,255,.07);color:rgba(255,255,255,.45);font-size:9px;padding:3px 9px;border-radius:999px;">むくみ</div>
+          </div>
+        </div>
+        <div class="mc" style="background:rgba(16,185,129,.09);border-left-color:#10b981;">
+          <div style="font-size:10px;color:#6ee7b7;font-weight:700;margin-bottom:5px;">🤖 AIアドバイス（3件）</div>
+          <div style="font-size:10px;line-height:1.82;">🌙 就寝1時間前のスマホを控えると睡眠の質が改善します<br>🧘 1日10分のストレッチで肩こり・疲労感が和らぎます<br>🥗 野菜から食べる習慣で血糖値の急上昇を防ぎましょう</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- FLOW -->
+<div class="flow-bg">
+  <div class="flow-in">
+    <div class="reveal">
+      <div class="slabel">ROADMAP</div>
+      <h2 class="stitle">3ヶ月で動かすロードマップ</h2>
+    </div>
+    <div class="fsteps">
+      <div class="fstep reveal"><div class="fnum">1</div><div class="ftitle">デモ確認</div><div class="ftext">既存顧客の薬局1社でフォローアップくんを試用開始</div></div>
+      <div class="fstep reveal"><div class="fnum">2</div><div class="ftitle">LP・動画制作</div><div class="ftext">各アプリのランディングページと2分紹介動画を制作</div></div>
+      <div class="fstep reveal"><div class="fnum">3</div><div class="ftitle">パートナー展開</div><div class="ftext">タカゾノ・ネグジット総研経由で薬局への紹介を開始</div></div>
+      <div class="fstep reveal"><div class="fnum">4</div><div class="ftitle">月額課金スタート</div><div class="ftext">Stripe連携でサブスク開始。チャリンチャリンモデルへ</div></div>
+      <div class="fstep reveal"><div class="fnum">5</div><div class="ftitle">AI機能追加</div><div class="ftext">Claude API連携のPro版をリリース。単価アップを図る</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- PARTNER -->
+<div class="partner-bg">
+  <div class="partner-in">
+    <div class="reveal">
+      <div class="slabel">PARTNERSHIP</div>
+      <h2 class="stitle">OZ × SPCで三方よしの構造をつくる</h2>
+      <p class="sdesc">業界知識・営業網・開発力・マーケティングが合わさると、どちらか一社では不可能なことが実現できます。</p>
+    </div>
+    <div class="rgrid reveal">
+      <div class="rcard hl">
+        <div class="rhead"><div class="rico t">💊</div><div><div class="rco">業界パートナー</div><div class="rname">株式会社 OZ</div></div></div>
+        <div class="rlist">
+          <div class="ritem">調剤薬局業界への深い知見と信頼</div>
+          <div class="ritem">タカゾノ・ネグジット総研などの販売パートナー網</div>
+          <div class="ritem">法律・制度面のアドバイスと監修</div>
+          <div class="ritem">大手チェーン薬局への営業ルート</div>
+          <div class="ritem">特許取得済みプロダクトのブランド力</div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:center;align-items:center;"><div class="plus">×</div></div>
+      <div class="rcard hl">
+        <div class="rhead"><div class="rico g">🚀</div><div><div class="rco">開発・マーケティング</div><div class="rname">Smile Plus Consulting</div></div></div>
+        <div class="rlist">
+          <div class="ritem">AIを活用したアプリ開発（70本以上の実績）</div>
+          <div class="ritem">LINE公式アカウント設計・運用</div>
+          <div class="ritem">LP・紹介動画・SNS投稿の制作</div>
+          <div class="ritem">GitHub Pages × Cloudflareの低コスト構成</div>
+          <div class="ritem">20年以上の中小企業支援ノウハウ</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- PRICE -->
+<div class="price-bg">
+  <div class="price-in">
+    <div class="reveal">
+      <div class="slabel">PRICING</div>
+      <h2 class="stitle">料金プランの概要</h2>
+      <p class="sdesc">いずれも月額サブスク型。薬局側の導入ハードルを下げ、チャリンチャリンと積み上がるモデルで設計しています。</p>
+    </div>
+    <div class="pgrid">
+      <div class="pcard reveal"><div class="papp">服薬フォローアップ</div><div class="pplan">スタンダード</div><div class="pamount">2,980<span>円/月</span></div><div class="pnote">患者100名まで</div><div class="plist"><div class="pitem">LINE自動送信</div><div class="pitem">回答管理ダッシュボード</div><div class="pitem">フォロー日カスタマイズ</div></div></div>
+      <div class="pcard ft reveal"><div class="papp">服薬フォローアップ</div><div class="pplan">Pro（AI分析付き）</div><div class="pamount">9,800<span>円/月</span></div><div class="pnote">患者無制限・複数店舗対応</div><div class="plist"><div class="pitem">全スタンダード機能</div><div class="pitem">Claude AIによる回答分析</div><div class="pitem">要フォロー患者の自動アラート</div><div class="pitem">チェーン薬局・複数店舗対応</div></div></div>
+      <div class="pcard reveal"><div class="papp">かかりつけ薬局みっけ</div><div class="pplan">薬局配布ライセンス</div><div class="pamount">980<span>円/月</span></div><div class="pnote">患者への無料配布OK</div><div class="plist"><div class="pitem">薬局ロゴ・名称カスタマイズ</div><div class="pitem">患者向けQRコード発行</div><div class="pitem">差別化・集患ツールとして活用</div></div></div>
+      <div class="pcard reveal"><div class="papp">SNS投稿テンプレート</div><div class="pplan">チェーン版</div><div class="pamount">1,980<span>円/月</span></div><div class="pnote">店舗数無制限</div><div class="plist"><div class="pitem">本部テンプレート管理</div><div class="pitem">各店舗アレンジ機能</div><div class="pitem">Instagram / FB / X対応</div></div></div>
+      <div class="pcard reveal"><div class="papp">未病チェックくん</div><div class="pplan">AI版</div><div class="pamount">4,980<span>円/月</span></div><div class="pnote">患者向け無料配布OK</div><div class="plist"><div class="pitem">Claude AIによる個別アドバイス</div><div class="pitem">薬局ブランドカスタマイズ</div><div class="pitem">来局促進ボタン付き</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- NEXT -->
+<div class="next-bg">
+  <div class="reveal">
+    <div class="slabel" style="justify-content:center;">NEXT ACTION</div>
+    <h2 class="ntitle">まず、一歩だけ<br>動いてみませんか？</h2>
+    <p class="ndesc">大きく始める必要はありません。OZの既存顧客の薬局1社でデモを試すだけで、次の景色が見えてきます。</p>
+    <div class="nsteps">
+      <div class="nstep"><div class="nsnum">1</div><div class="nstext">服薬フォローアップくんのデモをOZ既存顧客の薬局1社に見せる（今すぐ可能）</div></div>
+      <div class="nstep"><div class="nsnum">2</div><div class="nstext">フィードバックをもとに2週間で機能を磨き、トライアル版を完成させる</div></div>
+      <div class="nstep"><div class="nsnum">3</div><div class="nstext">タカゾノ経由で3〜5薬局に展開してサブスク収益の積み上げを開始する</div></div>
+      <div class="nstep"><div class="nsnum">4</div><div class="nstext">残り3アプリを順次リリースし、薬局向けアプリポートフォリオを完成させる</div></div>
+    </div>
+    <a href="#" class="ctabtn" onclick="return false;">💬 次回Zoomの日程を決める →</a>
+  </div>
+</div>
+
+<footer>
+  <p><strong>Smile Plus Consulting</strong> × <strong>株式会社 OZ</strong>｜調剤薬局向け AIアプリ開発提案書｜2026年3月</p>
+  <p style="margin-top:6px;">Confidential — 本資料はご提案先のみに開示するものです。</p>
+</footer>
+
+<script>
+const els = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('on');
+      obs.unobserve(e.target);
+    }
+  });
+},{threshold:0.08});
+els.forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
